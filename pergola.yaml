@@ -1,0 +1,32 @@
+version: v1
+
+components:
+- name: open-webui
+  docker:
+    image: ghcr.io/open-webui/open-webui:v0.14.0
+  ports:
+  - 8080
+  ingresses:
+  - host: web
+    path: /
+    port: 8080
+  storage:
+  - name: data
+    path: /app/backend/data
+    size: 10Gi
+  env:
+  - name: WEBUI_SECRET_KEY_FILE
+    value: /app/backend/data/.webui_secret_key
+  - name: WEBUI_ADMIN_EMAIL
+    config-ref: WEBUI_ADMIN_EMAIL
+  - name: WEBUI_ADMIN_PASSWORD
+    config-ref: WEBUI_ADMIN_PASSWORD
+  - name: OPENAI_API_BASE_URL
+    config-ref: OPENAI_API_BASE_URL
+  - name: OPENAI_API_KEY
+    config-ref: OPENAI_API_KEY
+  - name: CORS_ALLOW_ORIGIN
+    config-ref: CORS_ALLOW_ORIGIN
+    value: "*"
+  - name: ENABLE_OLLAMA_API
+    value: "false"
