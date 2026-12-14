@@ -61,7 +61,17 @@ pergola list config-data -p $PROJECT_ID -s dev default --with-values
 ```
 
 ---
-### 5. Push Release once Build is ready
+### 5. Connect your model provider
+Open WebUI works with any OpenAI-compatible API. Bind the provider's base URL and your API key to your Stage. Both are required, otherwise the Release fails with `Environment entry 'OPENAI_API_BASE_URL' is not fulfilled by configuration data`:
+```sh
+pergola add config-data default -p $PROJECT_ID -s dev \
+  --env OPENAI_API_BASE_URL=https://api.openai.com/v1 \
+  --env OPENAI_API_KEY=<your_api_key>
+```
+For another provider, use its OpenAI-compatible base URL instead of `https://api.openai.com/v1`.
+
+---
+### 6. Push Release once Build is ready
 ```sh
 # Check if your build is ready
 pergola list builds -p $PROJECT_ID
@@ -76,7 +86,7 @@ pergola list components -p $PROJECT_ID -s dev
 The first start can take a while. The image is large, and Open WebUI downloads its local embedding model into the persistent storage once.
 
 ---
-### 6. Restrict CORS to your URL
+### 7. Restrict CORS to your URL
 Open WebUI allows requests from any origin (`*`) by default. Restrict the allowed origin to the URL Pergola has provided above and re-release:
 ```sh
 pergola add config-data default -p $PROJECT_ID -s dev \
@@ -119,8 +129,8 @@ You can manage the following configuration data on Pergola:
 |---|---|---|
 | `WEBUI_ADMIN_EMAIL` | Login e-mail of the admin account that Open WebUI creates on the first start; ignored once any user exists | *(none)* must be set before first Release |
 | `WEBUI_ADMIN_PASSWORD` | Initial password of that admin account; ignored once any user exists | *(none)* must be set before first Release |
-| `OPENAI_API_KEY` | API key of an OpenAI-compatible provider | empty, no models until you add a connection |
-| `OPENAI_API_BASE_URL` | Base URL of an OpenAI-compatible API | `https://api.openai.com/v1` |
+| `OPENAI_API_KEY` | API key of an OpenAI-compatible provider | *(none)* must be set before first Release |
+| `OPENAI_API_BASE_URL` | Base URL of an OpenAI-compatible API | *(none)* must be set before first Release |
 | `CORS_ALLOW_ORIGIN` | Allowed browser origins, separated by `;` | `*` |
 
 Re-release (with same Build) after changing any of the configuration data keys above. See [Pergola Stage Configuration](https://docs.pergola.cloud/docs/reference/configurations) for further details.
