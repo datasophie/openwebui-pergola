@@ -13,7 +13,7 @@ components:
   storage:
   - name: data
     path: /app/backend/data
-    size: 10Gi
+    size: 8Gi
   env:
   - name: WEBUI_SECRET_KEY_FILE
     value: /app/backend/data/.webui_secret_key
